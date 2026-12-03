@@ -801,8 +801,9 @@ html {
   .portfolio-header,
   .portfolio:has(.chapter-stage[data-active='home']) .portfolio-header {
     flex-direction: column;
-    padding: .25rem 1rem;
-    font-size: .75rem;
+    gap: .15rem;
+    padding: .35rem 1rem .25rem;
+    font-size: .7rem;
   }
   .portfolio-header nav {
     justify-content: center;
@@ -812,10 +813,13 @@ html {
   .portfolio-header nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: 1.75rem;
   }
-  .portfolio-logo { margin-right: 0; }
-  .card-canvas--hero { inset: 5.75rem 0 3.5rem; }
+  .portfolio-logo {
+    min-height: 1.35rem;
+    margin-right: 0;
+  }
+  .card-canvas--hero { inset: 3.75rem 0 3.5rem; }
   .card-canvas--hero > span { font-size: min(12vw, 4rem); }
   #testimonials .chapter-title { font-size: 38vw; }
   .testimonial-slider { inset: 27% 0 15%; }
