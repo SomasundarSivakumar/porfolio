@@ -407,16 +407,57 @@ html {
 }
 .work-grid p { margin-top: .4rem; font-size: clamp(.65rem, 1vw, .9rem); }
 
-.art-strip { position: absolute; inset: auto -16% 0 0; height: 21%; display: flex; }
-.art-strip img {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
-  object-fit: cover;
-  background: var(--lavender);
+#audience {
+  --toolkit-gallery-height: 7rem;
+  --toolkit-gallery-bottom: max(4.25rem, calc(2.5vw + 3rem));
 }
 
-#audience .chapter-copy { bottom: 28%; }
+.toolkit-strip {
+  position: absolute;
+  inset: auto 3vw var(--toolkit-gallery-bottom);
+  height: var(--toolkit-gallery-height);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(.3rem, 1vw, .85rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolkit-strip li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .4rem;
+  padding: .4rem .2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, white);
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--accent) 20%, white);
+  font-size: clamp(.65rem, 1.1vw, .95rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.toolkit-strip img {
+  width: clamp(1.35rem, 4vw, 3.5rem);
+  height: clamp(1.35rem, 4vw, 3.5rem);
+  object-fit: contain;
+}
+
+#audience .chapter-copy {
+  bottom: calc(var(--toolkit-gallery-bottom) + var(--toolkit-gallery-height) + 1.25rem);
+}
+
+@media (max-width: 1000px) {
+  #audience { --toolkit-gallery-height: 9rem; }
+  .toolkit-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  #audience { --toolkit-gallery-height: 10rem; }
+  .toolkit-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .ethos-cards {
   position: absolute;
@@ -557,8 +598,6 @@ html {
   .studio-art { width: min(56vw, 41svh); bottom: 34%; }
   .chapter-copy { left: 8vw; right: auto; bottom: 14%; width: 68vw; }
   .chapter-work { top: 38%; right: 8vw; width: 84vw; }
-  .art-strip { height: 16%; }
-  .art-strip img:nth-child(n + 8) { display: none; }
   .ethos-cards { gap: .55rem; bottom: 16%; left: 6vw; right: 6vw; }
   .ethos-cards article { flex: 1; padding: .55rem; }
   .ethos-cards h3 { font-size: .8rem; }

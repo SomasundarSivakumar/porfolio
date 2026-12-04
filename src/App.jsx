@@ -16,10 +16,25 @@ import elytsEdge from './assets/projects/elyts-edge.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const audiencePortraits = Object.values(import.meta.glob('./assets/audience/*.webp', {
+const toolkitLogos = import.meta.glob('./assets/toolkit/*.svg', {
   eager: true,
   import: 'default',
-}))
+})
+
+const toolkit = [
+  ['HTML', 'html'],
+  ['CSS', 'css'],
+  ['JavaScript', 'javascript'],
+  ['TypeScript', 'typescript'],
+  ['React.js', 'react'],
+  ['Next.js', 'next'],
+  ['Tailwind CSS', 'tailwind'],
+  ['C#', 'csharp'],
+  ['.NET', 'dotnet'],
+  ['GSAP', 'gsap'],
+  ['WPF', 'wpf'],
+  ['Git', 'git'],
+]
 
 const works = [
   ['Easevia', 'Flight booking', easevia],
@@ -137,12 +152,15 @@ function ChapterContent({ id, sceneMotion, navigate }) {
     case 'audience':
       return <>
         <h2 className="chapter-title">My<br />toolkit</h2>
-        <p className="chapter-copy">I build for the web with React, Next.js, JavaScript, and Tailwind CSS. My toolkit also includes React Native and desktop development with C#, .NET, and WPF.</p>
-        <div className="art-strip" data-depth aria-hidden="true">
-          {audiencePortraits.map((src) => (
-            <img key={src} src={src} alt="" width="360" height="360" loading="lazy" decoding="async" />
+        <p className="chapter-copy">I build responsive web interfaces, add motion with GSAP, and develop Windows desktop applications with C#, .NET, and WPF.</p>
+        <ul className="toolkit-strip" data-depth aria-label="Technologies">
+          {toolkit.map(([name, logo]) => (
+            <li key={logo}>
+              <img src={toolkitLogos[`./assets/toolkit/${logo}.svg`]} alt="" width="56" height="56" loading="lazy" decoding="async" />
+              <span>{name}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </>
     case 'ethos':
       return <>
@@ -297,7 +315,7 @@ export default function App() {
         const { dwell } = chapters[index]
         const travel = outgoing.querySelector('[data-travel]')
         const depth = incoming.querySelector('[data-depth]')
-        const strip = outgoing.querySelector('.art-strip')
+        const strip = outgoing.querySelector('.toolkit-strip')
         const transition = at + dwell
         queueTextReveal(textTargets(incoming).filter((element) => !element.closest(lateTextSelector)), transition + 0.74)
 

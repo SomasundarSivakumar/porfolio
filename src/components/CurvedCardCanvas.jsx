@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
+const cardTextureWidth = 640
+const cardTextureHeight = 800
+
 function createCardTexture() {
   const canvas = document.createElement('canvas')
-  canvas.width = 640
-  canvas.height = 800
+  canvas.width = cardTextureWidth
+  canvas.height = cardTextureHeight
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
   texture.anisotropy = 8
@@ -201,7 +204,7 @@ export default function CurvedCardCanvas({ motionRef, variant = 'hero', serviceC
     camera.position.set(0, isShowcase ? -0.3 : 0.05, 6.85)
     const fitCameraToViewport = () => {
       const narrowFit = isShowcase ? 5.8 : isServices ? 4.2 : 2.5
-      const distance = isServices ? 6.85 : 7.5
+      const distance = isServices ? 7.3 : 7.5
       const portraitFit = variant === 'hero' ? Math.max(0, 0.8 / camera.aspect - 1) * 4 : 0
       camera.position.z = distance + Math.max(0, 1.3 - camera.aspect) * narrowFit + portraitFit
     }
@@ -271,7 +274,7 @@ export default function CurvedCardCanvas({ motionRef, variant = 'hero', serviceC
     // Tilted diagonal cylinder matching the reference image
     const ribbonGroup = new THREE.Group()
     ribbonGroup.rotation.z = 0.36
-    ribbonGroup.rotation.x = 0.2
+    ribbonGroup.rotation.x = isServices ? 0.12 : 0.2
     ribbonGroup.position.set(0.05, -0.05, 0)
     if (isServices) ribbonGroup.position.y = 0.25
     if (isShowcase) {
@@ -282,10 +285,10 @@ export default function CurvedCardCanvas({ motionRef, variant = 'hero', serviceC
 
     const cards = serviceCards
     const angleStep = (Math.PI * 2) / cards.length
-    const radius = isServices ? 2.42 : 2.18
+    const radius = isServices ? 3.3 : 2.18
     // Keep each curved card inside its angular slot, with space between cards.
     const cardW = Math.min(isServices ? 2.38 : 2.05, radius * angleStep * 0.9)
-    const cardH = isServices ? 2.85 : 1.98
+    const cardH = isServices ? cardW * (cardTextureHeight / cardTextureWidth) : 1.98
     const geometries = isShowcase
       ? [createShowcaseGeometry(1.96, 2.94, true), createShowcaseGeometry(2.08, 3.06, false)]
       : [createCurvedPlaneGeometry(cardW, cardH, radius, 32)]
@@ -450,7 +453,7 @@ export default function CurvedCardCanvas({ motionRef, variant = 'hero', serviceC
         dragOffset = THREE.MathUtils.damp(dragOffset, targetDragOffset, 10, dt)
         const scrollBoost = reduced ? 0 : isServices ? services * Math.PI : hero * 1.4
         const globalAngle = autoPhase + dragOffset + scrollBoost
-        ribbonGroup.rotation.z = isServices ? 0.22 : 0.36 - Math.min(scrollBoost, 1.2) * 0.19
+        ribbonGroup.rotation.z = isServices ? 0.12 : 0.36 - Math.min(scrollBoost, 1.2) * 0.19
         cardPivots.forEach((pivot) => {
           pivot.rotation.y = pivot.userData.baseAngle + globalAngle
         })
